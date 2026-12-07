@@ -9,6 +9,16 @@ Tracks changes to the personal Claude Code dispatch configuration in this direct
 
 Entry format: Claude Code version, date, what changed here, and which official facts drove the change.
 
+## 2.1.337 (2026-12-07)
+
+Checked the [release-tagged changelog](https://github.com/anthropics/claude-code/blob/v2.1.337/CHANGELOG.md#21337) after 2.1.322, current permission, model, hook, and workflow docs, the Windows 2.1.337 binary, and the installed dispatch files. npm has a 2.1.324 package, but the official changelog has no separate entry for it.
+
+- `skills/workflow-authoring/SKILL.md`: re-diffed against the bundled text. Updated resume guidance: an edited, new, or failed call can invalidate later saved results; unchanged script and args do not guarantee full reuse. Count live restarts and check the reported reuse boundary. Updated the default concurrency wording and kept the same required model or model-pinning role. Synced the installed override.
+- The current gateway profile is not the November direct-Anthropic profile. Do not copy `CLAUDE_CODE_AUTO_MODE_SERVER=0` to force local review: the 2.1.337 binary says that with this setting the server review is off and there is no local check to use instead. `-p` and SDK runs now report unchecked actions as errors by default. Verify server-side verdicts before relying on Auto behind a gateway; use Manual otherwise. No live gateway probe or settings change was made. `DISABLE_TELEMETRY=1` remains required.
+- 2.1.334 tunes `auto` near 400K on most recognized native-1M Claude models, even with telemetry off. This does not replace an explicit window or establish a custom model's capacity. 2.1.332 fixed an idle-compaction skip for eligible subscribers; keep the local backstop until a real long-idle session justifies removing it.
+- Keep the command hook and `onFailure: "block"` (`PreToolUse` errors do not block by default, including in Code Mode since 2.1.329). `PreSkillShellCommand` (2.1.332) is for inline shell injection during skill loading, not a replacement for the dispatch hook; these three skills do not use such injection.
+- The PowerShell hook passed 130 cases and the mod passed validation and all 7 tests. Validation also reported a non-blocking marketplace icon warning for the local-only mod. No model dispatch, hosted Workflow, or long-idle integration test was run.
+
 ## 2.1.322 (2026-11-10)
 
 Checked against the 2.1.321 and 2.1.322 changelogs (2.1.320 was not released), Anthropic's guide "Which Claude model should you build with", the Fable 5.2 prompting guide, and the model-config, settings-reference, sub-agents, pricing, and prompt-caching pages downloaded the same day, the 2.1.321 and 2.1.322 binaries, and the main-session transcripts since 2026-10-11. Prices are Anthropic API list prices used as a usage proxy on the Max plan, where Fable 5.2 draws from the same 50% weekly allowance as earlier Fable models.
